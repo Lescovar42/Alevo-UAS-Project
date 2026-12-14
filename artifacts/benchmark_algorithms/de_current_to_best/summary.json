@@ -1,0 +1,58 @@
+{
+  "key": "de_current_to_best",
+  "label": "DE/current-to-best/1",
+  "case_key": "pulau_laut_crossing",
+  "seed": 2027,
+  "bench_pop": 48,
+  "bench_budget": 7680,
+  "total_iterations": 159,
+  "feasible": false,
+  "final_mass_t": 4683.002576968161,
+  "final_violation": 10.43493435602576,
+  "violation_str": "10.43",
+  "first_feasible_gen": null,
+  "first_feasible_eval": null,
+  "crown_m": 3.3171496069641435,
+  "min_clearance_m": 13.283459962597043,
+  "ship_margin_m": -8.716540037402957,
+  "max_ratio": 3.3416173432549834,
+  "max_disp_mm": 1336.6469373019934,
+  "max_grade_pct": 3.3257194000866264,
+  "cost_usd_m": 16.390509019388563,
+  "cost_idr_billion": 262.24814431021696,
+  "co2_t": 8663.554767391097,
+  "active_members": 312,
+  "seconds": 15.153365400037728,
+  "economics": {
+    "model": {
+      "steel_usd_per_tonne": 3500.0,
+      "idr_per_usd": 16000.0,
+      "co2_tonnes_per_steel_tonne": 1.85,
+      "car_co2_tonnes_per_year": 4.6
+    },
+    "start": {
+      "mass_tonnes": 4774.687351977736,
+      "cost_usd": 16711405.731922077,
+      "cost_usd_m": 16.711405731922078,
+      "cost_idr_billion": 267.38249171075324,
+      "co2_tonnes": 8833.171601158812,
+      "car_years_equiv": 1920.2546959040899
+    },
+    "first_feasible": null,
+    "winner": {
+      "mass_tonnes": 4683.002576968161,
+      "cost_usd": 16390509.019388562,
+      "cost_usd_m": 16.390509019388563,
+      "cost_idr_billion": 262.24814431021696,
+      "co2_tonnes": 8663.554767391097,
+      "car_years_equiv": 1883.3814711719776
+    },
+    "tonnes_saved_vs_ff": 0.0,
+    "pct_saved_vs_ff": 0.0,
+    "cost_usd_saved_vs_ff": 0.0,
+    "cost_usd_m_saved_vs_ff": 0.0,
+    "cost_idr_billion_saved_vs_ff": 0.0,
+    "co2_tonnes_avoided_vs_ff": 0.0,
+    "car_years_avoided_vs_ff": 0.0
+  }
+}

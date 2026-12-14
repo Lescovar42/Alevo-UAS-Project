@@ -1,0 +1,80 @@
+{
+  "case_key": "airport_storm_surge",
+  "scenario": {
+    "key": "airport_storm_surge",
+    "title": "Tight-Airspace & Storm-Surge Estuary",
+    "subtitle": "Climate Surge Below + Aviation Ceiling Above",
+    "location_tag": "Coastal Airport Glide-Path & Surge Corridor (Comparative Case 3)",
+    "is_flagship": false,
+    "entry": 30.0,
+    "exit": 30.0,
+    "high_water": 4.5,
+    "ship_height": 20.0,
+    "ship_margin": 2.0,
+    "channel": [
+      110.0,
+      230.0
+    ],
+    "ceiling_offset": -12.0,
+    "road_crown_min": 5.5,
+    "narrative_en": "Tests severe dual vertical compression: a +1.5 m climate storm-surge rise raises HHWL to +4.5 m (pushing the required channel roof up to +26.5 m), while an adjacent coastal airport imposes a uniform upper airspace limit 12.0 m below the baseline. With shallow structural depth available, the optimizer must trade steel mass and heavier tube sections against tighter flexural stiffness.",
+    "narrative_id": "Menguji kondisi himpitan vertikal ganda: kenaikan muka air pasang ekstrem (+1,5 m sehingga HHWL menjadi +4,5 m dan batas bawah kanal +26,5 m) sekaligus pembatasan ruang udara bandara yang menetapkan batas ketinggian seragam 12,0 m di bawah batas acuan. Dengan tinggi struktural lebih dangkal, GA harus menyeimbangkan massa baja dan pemilihan pipa lebih besar agar lendutan tetap <= 400 mm.",
+    "disclaimer_en": "Academic stress-test scenario quantifying the structural mass, steel cost, and embodied carbon penalty imposed by simultaneous sea-level surge and airspace caps.",
+    "disclaimer_id": "Skenario uji tekan akademik untuk mengkuantifikasi penalti massa baja, biaya, dan jejak karbon akibat kombinasi kenaikan muka air laut dan batas ketinggian atas."
+  },
+  "seed": 2027,
+  "requests": 16064,
+  "fea_calls": 16058,
+  "seconds": 80.85386450000806,
+  "first_feasible_gen": 131,
+  "start_mass_t": 4907.106795145279,
+  "start_violation": 14.972384003990372,
+  "first_feasible_mass_t": 5899.5178352022285,
+  "winner_mass_t": 2873.4604207600896,
+  "active_members": 284,
+  "road_crown_m": 5.642003040901656,
+  "max_grade_pct": 5.647799679330987,
+  "min_clearance_m": 23.06597938495665,
+  "min_ship_margin_m": 1.0659793849566483,
+  "max_disp_mm": 393.26014219903476,
+  "max_ratio": 0.9990584287424787,
+  "economics": {
+    "model": {
+      "steel_usd_per_tonne": 3500.0,
+      "idr_per_usd": 16000.0,
+      "co2_tonnes_per_steel_tonne": 1.85,
+      "car_co2_tonnes_per_year": 4.6
+    },
+    "start": {
+      "mass_tonnes": 4907.106795145279,
+      "cost_usd": 17174873.783008475,
+      "cost_usd_m": 17.174873783008476,
+      "cost_idr_billion": 274.7979805281356,
+      "co2_tonnes": 9078.147571018766,
+      "car_years_equiv": 1973.5103415258188
+    },
+    "first_feasible": {
+      "mass_tonnes": 5899.5178352022285,
+      "cost_usd": 20648312.4232078,
+      "cost_usd_m": 20.648312423207802,
+      "cost_idr_billion": 330.37299877132483,
+      "co2_tonnes": 10914.107995124123,
+      "car_years_equiv": 2372.63217285307
+    },
+    "winner": {
+      "mass_tonnes": 2873.4604207600896,
+      "cost_usd": 10057111.472660314,
+      "cost_usd_m": 10.057111472660313,
+      "cost_idr_billion": 160.91378356256504,
+      "co2_tonnes": 5315.901778406166,
+      "car_years_equiv": 1155.630821392645
+    },
+    "tonnes_saved_vs_ff": 3026.057414442139,
+    "pct_saved_vs_ff": 51.29330055391568,
+    "cost_usd_saved_vs_ff": 10591200.950547487,
+    "cost_usd_m_saved_vs_ff": 10.591200950547487,
+    "cost_idr_billion_saved_vs_ff": 169.4592152087598,
+    "co2_tonnes_avoided_vs_ff": 5598.2062167179565,
+    "car_years_avoided_vs_ff": 1217.0013514604254
+  }
+}

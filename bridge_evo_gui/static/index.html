@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BridgeEvo Studio — 320 m Curved-Road Truss Topology Optimization</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230551ef'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='800' fill='%23ffffff'%3EBE%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="brand-text">
+          <h1>BridgeEvo <span>Studio</span></h1>
+          <p>Truss optimization workspace</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="control-group" id="caseTabs" role="tablist" aria-label="Curated Case Studies">
+          <button type="button" class="case-tab active" role="tab" aria-selected="true" data-case-key="pulau_laut_crossing">Selat Laut (Flagship)</button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-key="asymmetric_port_cliff">Asymmetric Port-Cliff</button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-key="airport_storm_surge">Tight-Airspace &amp; Surge</button>
+        </div>
+
+        <div class="topbar-right">
+          <div class="segmented" id="modeToggle" role="group" aria-label="Dashboard Mode">
+            <button type="button" class="seg-btn active" id="modeReplayBtn" data-mode="replay">Replay</button>
+            <button type="button" class="seg-btn" id="modeLiveBtn" data-mode="live">Live GA</button>
+          </div>
+          <a class="ctrl-btn compare-link" href="#comparison">Compare</a>
+
+          <div class="segmented" id="langToggle" role="group" aria-label="Executive Narrative Language">
+            <button type="button" class="seg-btn active" id="langEnBtn" data-lang="en">EN</button>
+            <button type="button" class="seg-btn" id="langIdBtn" data-lang="id">ID</button>
+          </div>
+
+          <span class="status-badge" id="runStatusBadge" data-status="replay" aria-live="polite">REPLAY</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="hero-grid">
+        <aside class="panel telemetry-panel" aria-label="Scenario telemetry">
+          <div class="scenario-identity">
+            <p id="telemetryLocation">Loading scenario…</p>
+            <h2 id="telemetryTitle">Bridge telemetry</h2>
+          </div>
+          <section class="kpi-strip" id="kpiStrip" aria-label="Key Performance Indicators">
+            <article class="kpi-card" data-kpi="status">
+              <div class="kpi-label">Engineering Status</div>
+              <div class="kpi-value" id="kpiStatusVal">Loading...</div>
+              <div class="kpi-sub" id="kpiStatusSub">—</div>
+            </article>
+            <article class="kpi-card" data-kpi="mass">
+              <div class="kpi-label">Steel Mass</div>
+              <div class="kpi-value" id="kpiMassVal">—</div>
+              <div class="kpi-sub" id="kpiMassSub">—</div>
+            </article>
+            <article class="kpi-card" data-kpi="cost">
+              <div class="kpi-label">Estimated Cost</div>
+              <div class="kpi-value" id="kpiCostVal">—</div>
+              <div class="kpi-sub" id="kpiCostSub">—</div>
+            </article>
+            <article class="kpi-card" data-kpi="co2">
+              <div class="kpi-label">Embodied CO2e</div>
+              <div class="kpi-value" id="kpiCo2Val">—</div>
+              <div class="kpi-sub" id="kpiCo2Sub">—</div>
+            </article>
+            <article class="kpi-card" data-kpi="clearance">
+              <div class="kpi-label">Channel Clearance</div>
+              <div class="kpi-value" id="kpiClearanceVal">—</div>
+              <div class="kpi-sub" id="kpiClearanceSub">—</div>
+            </article>
+            <article class="kpi-card" data-kpi="crown">
+              <div class="kpi-label">Road Crown</div>
+              <div class="kpi-value" id="kpiCrownVal">—</div>
+              <div class="kpi-sub" id="kpiCrownSub">—</div>
+            </article>
+          </section>
+        </aside>
+        <section class="panel stage-panel" id="trussStage" aria-label="Structural Geometry and Envelopes">
+          <div class="stage-toolbar">
+            <div class="stage-title-wrap">
+              <div class="stage-heading">
+                <h2 id="stageTitle" tabindex="-1">Structural geometry</h2>
+                <span class="stage-status hidden" id="stageFeasibility"></span>
+              </div>
+              <span class="stage-sub" id="stageCaseSubtitle">2D engineering elevation</span>
+            </div>
+
+            <div class="stage-toolbar-right">
+              <div class="segmented" id="viewModeGroup" role="group" aria-label="Bridge View">
+                <button type="button" class="seg-btn active" data-view-mode="2d" aria-label="2D engineering view" aria-pressed="true">2D</button>
+                <button type="button" class="seg-btn" data-view-mode="3d" aria-label="3D presentation view" aria-pressed="false">3D</button>
+              </div>
+              <div class="segmented" id="colorModeGroup" role="group" aria-label="Member Color Mode">
+                <button type="button" class="seg-btn color-btn active" data-color-mode="structure">Structure</button>
+                <button type="button" class="seg-btn color-btn" data-color-mode="utilization">Utilization</button>
+                <button type="button" class="seg-btn color-btn" data-color-mode="diameter">Diameter</button>
+              </div>
+              <button type="button" class="ctrl-btn" id="fullScreenBtn">Full screen</button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <div class="viewport-head">
+              <div class="camera-controls hidden" id="cameraControls">
+                <p class="view-note" id="viewNote">Illustrative 12 m deck width · Drag to rotate</p>
+                <div class="camera-buttons" role="group" aria-label="3D camera controls">
+                  <button type="button" class="ctrl-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
+                  <button type="button" class="ctrl-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+                  <button type="button" class="ctrl-btn" id="resetCameraBtn">Reset view</button>
+                </div>
+              </div>
+              <dl class="frame-readout" aria-label="Displayed bridge frame">
+                <div><dt>Generation</dt><dd id="stageGeneration">—</dd></div>
+                <div><dt>Model members</dt><dd id="stageMembers">—</dd></div>
+                <div><dt>Loaded clearance</dt><dd id="stageClearance">—</dd></div>
+              </dl>
+            </div>
+            <canvas id="trussCanvas" width="1240" height="430" role="img" aria-label="Bridge truss elevation">
+              The engineering measurements are available in the telemetry and breakdown panels.
+            </canvas>
+            <div class="canvas-legend" id="canvasLegend" aria-label="Canvas Legend"></div>
+          </div>
+
+          <div class="algo-replay-bar hidden" id="algoReplayBar" role="region" aria-label="Algorithm Benchmark Replay Selector">
+            <span class="algo-bar-label">Benchmark Replay (Selat Laut · 7,680 FEA evals):</span>
+            <div class="algo-pills" id="algoReplayPills" role="group" aria-label="Benchmark Algorithms"></div>
+            <button type="button" class="ctrl-btn" id="exitAlgoReplayBtn">Back to Case Study</button>
+          </div>
+
+          <div class="controls-bar" id="controlsBar">
+            <div class="replay-controls" id="replayControls">
+              <div class="btn-row">
+                <button type="button" class="ctrl-btn primary" id="playPauseBtn">Play</button>
+                <button type="button" class="ctrl-btn" id="prevFrameBtn">Prev</button>
+                <button type="button" class="ctrl-btn" id="nextFrameBtn">Next</button>
+                <button type="button" class="ctrl-btn" id="speedBtn" title="Playback speed">1.0x</button>
+              </div>
+              <div class="timeline">
+                <input type="range" id="frameScrubber" min="0" max="5" value="5" aria-label="Replay milestone scrubber" />
+                <div class="milestone-pills" id="milestonePills" role="group" aria-label="Milestone Generations"></div>
+              </div>
+            </div>
+
+            <div class="live-controls hidden" id="liveControls">
+              <div class="btn-row">
+                <button type="button" class="ctrl-btn primary" id="startLiveBtn">Start Live GA</button>
+                <button type="button" class="ctrl-btn danger" id="cancelLiveBtn" disabled>Cancel Run</button>
+                <button type="button" class="ctrl-btn" id="resetDefaultsBtn">Reset Defaults</button>
+              </div>
+              <div class="live-progress-wrap">
+                <div class="live-progress-bar" id="liveProgressBar" role="progressbar" aria-label="Live GA progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="live-progress-fill" id="liveProgressFill"></div>
+                </div>
+                <div class="live-progress-text" id="liveProgressText">Ready · Configure scenario and click Start Live GA</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel comparison-panel" id="comparison" tabindex="-1" aria-labelledby="comparisonTitle">
+        <header class="panel-head">
+          <div>
+            <h2 id="comparisonTitle">Compare results</h2>
+            <p class="panel-sub" id="comparisonSubtitle">Loading archived results…</p>
+          </div>
+          <div class="segmented" id="comparisonModes" role="group" aria-label="Comparison view">
+            <button type="button" class="seg-btn active" data-comparison="designs" aria-pressed="true">Bridge designs</button>
+            <button type="button" class="seg-btn" data-comparison="algorithms" aria-pressed="false">Algorithms</button>
+          </div>
+        </header>
+        <div id="designComparison" class="comparison-designs"></div>
+        <div id="algorithmComparison" class="hidden"></div>
+      </section>
+
+      <section class="charts-row" aria-label="Optimization Analytics">
+        <article class="panel chart-panel" id="convergenceCard">
+          <div class="panel-head">
+            <div>
+              <h3>Convergence History</h3>
+              <p class="panel-sub" id="convergenceSubtitle">Best Feasible Mass (t) &amp; Constraint Violation V</p>
+            </div>
+            <div class="chart-key">
+              <span class="key-item"><i class="swatch swatch-mass"></i>Best Mass (t)</span>
+              <span class="key-item"><i class="swatch swatch-viol"></i>Violation V</span>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg id="convergenceSvg" viewBox="0 0 560 250" role="img" aria-label="Convergence History Chart"></svg>
+          </div>
+        </article>
+
+        <article class="panel chart-panel" id="constraintsCard">
+          <div class="panel-head">
+            <div>
+              <h3>12 Engineering Constraints</h3>
+              <p class="panel-sub" id="constraintsSubtitle">Gen 250 Winner (limit = 1.00)</p>
+            </div>
+            <div class="chart-key">
+              <span class="key-item"><i class="swatch swatch-ok"></i>&le; 1.00</span>
+              <span class="key-item"><i class="swatch swatch-bad"></i>&gt; 1.00</span>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg id="constraintsSvg" viewBox="0 0 560 280" role="img" aria-label="12 Engineering Constraints Chart"></svg>
+          </div>
+        </article>
+        <section class="panel breakdown-panel" id="breakdownCard">
+          <div class="panel-head">
+            <div>
+              <h3>Structural Mass &amp; Clearance Breakdown</h3>
+              <p class="panel-sub" id="breakdownSubtitle">Gen 250 Winner</p>
+            </div>
+          </div>
+
+          <table class="data-table" id="groupMassTable" aria-label="Member Group Mass Breakdown">
+            <thead>
+              <tr>
+                <th>Member Group</th>
+                <th class="num">Mass (t)</th>
+                <th class="num">Share</th>
+              </tr>
+            </thead>
+            <tbody id="groupMassBody"></tbody>
+          </table>
+
+          <table class="data-table" id="clearanceTable" aria-label="Clearance and Deflection Summary">
+            <thead>
+              <tr>
+                <th>Engineering Metric</th>
+                <th class="num">Value</th>
+              </tr>
+            </thead>
+            <tbody id="clearanceBody"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="details-row" aria-label="Scenario Narrative and Parameters">
+        <section class="panel narrative-panel" id="narrativeCard">
+          <div class="panel-head narrative-head">
+            <div class="narrative-titles">
+              <h3 id="narrativeTitle">Selat Laut Maritime Crossing</h3>
+              <p class="panel-sub" id="narrativeLocation">Loading scenario...</p>
+            </div>
+            <span class="lang-badge" id="narrativeLangBadge">EN</span>
+          </div>
+          <p class="narrative-body" id="narrativeText">Loading executive narrative...</p>
+          <div class="disclaimer-box">
+            <span class="disclaimer-tag">Academic Prototype Scope</span>
+            <p id="disclaimerText">Loading disclaimer...</p>
+          </div>
+        </section>
+
+        <section class="panel params-panel" id="paramsCard">
+          <div class="panel-head">
+            <div>
+              <h3>Scenario &amp; GA Parameters</h3>
+              <p class="panel-sub">Editable for Live GA runs (validated via precheck)</p>
+            </div>
+          </div>
+
+          <div class="param-error hidden" id="paramErrorBanner" role="alert"></div>
+
+          <div class="param-section">
+            <div class="param-section-title">Site Scenario (SiteScenario)</div>
+            <div class="param-grid">
+              <label class="field">
+                <span>Entry Elev (m)</span>
+                <input type="number" id="param_entry" name="entry" step="0.5" />
+              </label>
+              <label class="field">
+                <span>Exit Elev (m)</span>
+                <input type="number" id="param_exit" name="exit" step="0.5" />
+              </label>
+              <label class="field">
+                <span>HHWL (m)</span>
+                <input type="number" id="param_high_water" name="high_water" step="0.5" />
+              </label>
+              <label class="field">
+                <span>Ship Height (m)</span>
+                <input type="number" id="param_ship_height" name="ship_height" min="0" step="0.5" />
+              </label>
+              <label class="field">
+                <span>Ship Margin (m)</span>
+                <input type="number" id="param_ship_margin" name="ship_margin" min="0" step="0.5" />
+              </label>
+              <label class="field">
+                <span>Ceiling Offset (m)</span>
+                <input type="number" id="param_ceiling_offset" name="ceiling_offset" step="1" />
+              </label>
+              <label class="field">
+                <span>Channel Start (m)</span>
+                <input type="number" id="param_channel_start" name="channel_start" step="5" />
+              </label>
+              <label class="field">
+                <span>Channel End (m)</span>
+                <input type="number" id="param_channel_end" name="channel_end" step="5" />
+              </label>
+              <label class="field field-wide">
+                <span>Min Road Crown (m)</span>
+                <input type="number" id="param_road_crown_min" name="road_crown_min" min="0" step="0.5" />
+              </label>
+            </div>
+          </div>
+
+          <div class="param-section">
+            <div class="param-section-title">Optimizer Configuration</div>
+            <div class="param-grid">
+              <label class="field field-wide">
+                <span>Algorithm</span>
+                <select id="param_algorithm" name="algorithm">
+                  <option value="structured_ga">Structured GA</option>
+                  <option value="es_1_plus_lambda">(1+λ)-ES</option>
+                  <option value="de_current_to_best">DE/current-to-best/1</option>
+                  <option value="pso">PSO</option>
+                  <option value="random_search">Random Search</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Seed</span>
+                <input type="number" id="param_seed" name="seed" min="0" step="1" />
+              </label>
+              <label class="field">
+                <span>Population</span>
+                <input type="number" id="param_population" name="population" min="4" max="256" step="2" />
+              </label>
+              <label class="field">
+                <span>Generations</span>
+                <input type="number" id="param_generations" name="generations" min="0" max="1000" step="5" />
+              </label>
+              <label class="field">
+                <span>Crossover Rate</span>
+                <input type="number" id="param_crossover_rate" name="crossover_rate" min="0" max="1" step="0.05" />
+              </label>
+              <label class="field field-wide">
+                <span>Tournament k</span>
+                <input type="number" id="param_tournament_k" name="tournament_k" min="2" max="256" step="1" />
+              </label>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="stage-dialog" id="stageDialog" aria-labelledby="stageTitle"></dialog>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "case_key": "asymmetric_port_cliff",
+  "scenario": {
+    "key": "asymmetric_port_cliff",
+    "title": "Asymmetric Cliff-to-Port Crossing",
+    "subtitle": "Uneven Bank Elevations & Deeper Cargo Channel",
+    "location_tag": "Industrial Port Quay to Coastal Bluff (Comparative Case 2)",
+    "is_flagship": false,
+    "entry": 32.0,
+    "exit": 40.0,
+    "high_water": 3.0,
+    "ship_height": 24.0,
+    "ship_margin": 2.0,
+    "channel": [
+      110.0,
+      230.0
+    ],
+    "ceiling_offset": 4.0,
+    "road_crown_min": 3.0,
+    "narrative_en": "Links a low +32 m port quay to an elevated +40 m coastal bluff (2.5% baseline approach gradient) across a deeper 24 m + 2 m cargo shipping lane (+29.0 m clearance roof). Breaking symmetry forces the optimizer to discover an asymmetric road camber (>= +3.0 m above chord) while capping peak roadway grade at 6.5% and redistributing axial stiffness toward the taller cliff abutment.",
+    "narrative_id": "Menghubungkan dermaga pelabuhan (+32 m) menuju tebing pantai (+40 m) dengan kemiringan dasar 2,5% melintasi alur kapal kargo yang lebih tinggi (24 m + 2 m buffer = batas +29,0 m). Ketidaksimetrisan elevasi ini menuntut algoritma membentuk profil lengkung jalan asimetris (>= +3,0 m di atas garis lurus ujung), menjaga gradien maksimum <= 6,5%, serta menyeimbangkan kekakuan rangka ke sisi tebing.",
+    "disclaimer_en": "Academic comparative scenario illustrating asymmetric abutment elevations and deeper vessel clearance under identical 2D linear truss FEA assumptions.",
+    "disclaimer_id": "Skenario komparatif akademik untuk menguji optimasi pada elevasi tumpuan tidak simetris dan alur kapal lebih tinggi di bawah asumsi FEA 2D linier yang sama."
+  },
+  "seed": 2027,
+  "requests": 16064,
+  "fea_calls": 16063,
+  "seconds": 82.18507440004032,
+  "first_feasible_gen": 57,
+  "start_mass_t": 4909.589201262683,
+  "start_violation": 13.366317075673276,
+  "first_feasible_mass_t": 6164.899500934957,
+  "winner_mass_t": 2180.034790702761,
+  "active_members": 276,
+  "road_crown_m": 3.5833618504910447,
+  "max_grade_pct": 5.238435836713293,
+  "min_clearance_m": 27.773822318267964,
+  "min_ship_margin_m": 1.773822318267964,
+  "max_disp_mm": 396.42972188701833,
+  "max_ratio": 1.0,
+  "economics": {
+    "model": {
+      "steel_usd_per_tonne": 3500.0,
+      "idr_per_usd": 16000.0,
+      "co2_tonnes_per_steel_tonne": 1.85,
+      "car_co2_tonnes_per_year": 4.6
+    },
+    "start": {
+      "mass_tonnes": 4909.589201262683,
+      "cost_usd": 17183562.20441939,
+      "cost_usd_m": 17.18356220441939,
+      "cost_idr_billion": 274.9369952707102,
+      "co2_tonnes": 9082.740022335964,
+      "car_years_equiv": 1974.5087005078183
+    },
+    "first_feasible": {
+      "mass_tonnes": 6164.899500934957,
+      "cost_usd": 21577148.25327235,
+      "cost_usd_m": 21.57714825327235,
+      "cost_idr_billion": 345.2343720523576,
+      "co2_tonnes": 11405.064076729672,
+      "car_years_equiv": 2479.3617558107985
+    },
+    "winner": {
+      "mass_tonnes": 2180.034790702761,
+      "cost_usd": 7630121.767459663,
+      "cost_usd_m": 7.630121767459663,
+      "cost_idr_billion": 122.0819482793546,
+      "co2_tonnes": 4033.0643628001076,
+      "car_years_equiv": 876.7531223478495
+    },
+    "tonnes_saved_vs_ff": 3984.8647102321966,
+    "pct_saved_vs_ff": 64.63795086404667,
+    "cost_usd_saved_vs_ff": 13947026.485812688,
+    "cost_usd_m_saved_vs_ff": 13.947026485812689,
+    "cost_idr_billion_saved_vs_ff": 223.15242377300302,
+    "co2_tonnes_avoided_vs_ff": 7371.999713929565,
+    "car_years_avoided_vs_ff": 1602.608633462949
+  }
+}

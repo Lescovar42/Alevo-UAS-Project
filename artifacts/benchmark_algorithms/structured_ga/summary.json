@@ -1,0 +1,65 @@
+{
+  "key": "structured_ga",
+  "label": "Structured GA",
+  "case_key": "pulau_laut_crossing",
+  "seed": 2027,
+  "bench_pop": 48,
+  "bench_budget": 7680,
+  "total_iterations": 159,
+  "feasible": true,
+  "final_mass_t": 4480.0635973605295,
+  "final_violation": 0.0,
+  "violation_str": "0",
+  "first_feasible_gen": 117,
+  "first_feasible_eval": 5664,
+  "crown_m": 5.8860407932232945,
+  "min_clearance_m": 23.04113281400701,
+  "ship_margin_m": 1.0411328140070104,
+  "max_ratio": 0.9548141655008345,
+  "max_disp_mm": 378.2389704616774,
+  "max_grade_pct": 5.446285017894965,
+  "cost_usd_m": 15.680222590761854,
+  "cost_idr_billion": 250.88356145218967,
+  "co2_t": 8288.11765511698,
+  "active_members": 292,
+  "seconds": 18.41384029999608,
+  "economics": {
+    "model": {
+      "steel_usd_per_tonne": 3500.0,
+      "idr_per_usd": 16000.0,
+      "co2_tonnes_per_steel_tonne": 1.85,
+      "car_co2_tonnes_per_year": 4.6
+    },
+    "start": {
+      "mass_tonnes": 4774.687351977736,
+      "cost_usd": 16711405.731922077,
+      "cost_usd_m": 16.711405731922078,
+      "cost_idr_billion": 267.38249171075324,
+      "co2_tonnes": 8833.171601158812,
+      "car_years_equiv": 1920.2546959040899
+    },
+    "first_feasible": {
+      "mass_tonnes": 6208.692099821309,
+      "cost_usd": 21730422.34937458,
+      "cost_usd_m": 21.73042234937458,
+      "cost_idr_billion": 347.6867575899933,
+      "co2_tonnes": 11486.080384669422,
+      "car_years_equiv": 2496.973996667266
+    },
+    "winner": {
+      "mass_tonnes": 4480.0635973605295,
+      "cost_usd": 15680222.590761853,
+      "cost_usd_m": 15.680222590761854,
+      "cost_idr_billion": 250.88356145218967,
+      "co2_tonnes": 8288.11765511698,
+      "car_years_equiv": 1801.7647076341261
+    },
+    "tonnes_saved_vs_ff": 1728.6285024607796,
+    "pct_saved_vs_ff": 27.8420716419571,
+    "cost_usd_saved_vs_ff": 6050199.758612728,
+    "cost_usd_m_saved_vs_ff": 6.050199758612727,
+    "cost_idr_billion_saved_vs_ff": 96.80319613780364,
+    "co2_tonnes_avoided_vs_ff": 3197.9627295524424,
+    "car_years_avoided_vs_ff": 695.2092890331397
+  }
+}

@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+matplotlib
+threadpoolctl
+notebook
+ipykernel
+nbformat
+nbconvert

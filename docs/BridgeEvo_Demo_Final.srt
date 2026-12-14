@@ -1,0 +1,261 @@
+1
+00:00:02,900 --> 00:00:04,700
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+2
+00:00:07,350 --> 00:00:13,300
+Halo, pada video ini saya akan mendemonstrasikan
+prototipe optimasi struktur jembatan rangka baja
+
+3
+00:00:13,450 --> 00:00:18,400
+berbasis Algoritma Evolusioner untuk studi kasus
+penyeberangan maritim bentang 320 meter.
+
+4
+00:00:19,250 --> 00:00:25,100
+Masalah optimasi ini memiliki 543 variabel
+keputusan campuran, diskret dan kontinu,
+
+5
+00:00:25,350 --> 00:00:33,250
+mencakup geometri dek, bentuk rangka atas-bawah,
+topologi 414 kandidat batang, dan diameter pipa baja.
+
+6
+00:00:33,700 --> 00:00:40,300
+Setiap desain dievaluasi menggunakan analisis elemen
+hingga (FEA) 2D dengan 4 kasus pembebanan statis,
+
+7
+00:00:40,800 --> 00:00:49,900
+dan harus memenuhi 12 kendala rekayasa:
+tegangan, tekuk Euler, lendutan maksimum 400 mm,
+
+8
+00:00:50,100 --> 00:00:55,850
+ruang bebas kapal, batas ketinggian datar 96 m,
+serta kelandaian jalan.
+
+9
+00:00:56,200 --> 00:01:01,750
+Pada Generasi 0 yang tampil di layar, bentuk awalnya
+sengaja belum beraturan dan belum layak,
+
+10
+00:01:02,050 --> 00:01:06,750
+dengan total pelanggaran kendala V sebesar 14,35,
+
+11
+00:01:07,200 --> 00:01:14,950
+karena populasi awal 64 individu diinisialisasi acak
+tanpa menyuntikkan bentuk pelengkung sejak awal.
+
+12
+00:01:16,100 --> 00:01:22,650
+Algoritma menggunakan pemeringkatan feasibility-first
+dari Deb yang bekerja dalam dua fase.
+
+13
+00:01:22,950 --> 00:01:26,950
+Pada fase pertama, dari Generasi 0 hingga Generasi 57,
+
+14
+00:01:27,850 --> 00:01:30,950
+prioritasnya hanya menurunkan pelanggaran kendala sampai 0.
+
+15
+00:01:31,200 --> 00:01:37,800
+Di Generasi 57, desain layak pertama ditemukan dengan
+massa 6.813 ton dan 12/12 kendala terpenuhi.
+
+16
+00:01:38,100 --> 00:01:45,650
+Terlihat algoritma secara alami membentuk ruang
+pelengkung di atas alur pelayaran kapal.
+
+17
+00:01:46,000 --> 00:01:50,450
+Masuk ke fase kedua, dari Generasi 57 hingga 250,
+
+18
+00:01:50,500 --> 00:01:56,700
+algoritma memangkas batang redundan dan mengecilkan
+diameter pipa sambil menjaga semua kendala tetap aman.
+
+19
+00:01:57,100 --> 00:02:04,750
+Hasil akhirnya di Generasi 250 mencapai massa 2.329,3 ton
+dengan 279 batang aktif,
+
+20
+00:02:05,150 --> 00:02:12,400
+atau turun 65,8% dibanding desain layak pertama.
+
+21
+00:02:12,950 --> 00:02:19,350
+Di mode Utilization, warna batang menunjukkan rasio
+tegangan dan tekuk terhadap kapasitas izin,
+
+22
+00:02:19,600 --> 00:02:23,950
+sedangkan di mode Diameter terlihat
+distribusi ketebalan pipa.
+
+23
+00:02:24,200 --> 00:02:28,850
+Tampilan 3D ini membantu memvisualisasikan
+geometri rangka secara utuh.
+
+24
+00:02:30,450 --> 00:02:40,850
+Untuk memverifikasi hasilnya secara kuantitatif,
+grafik konvergensi memperlihatkan transisi jelas
+
+25
+00:02:41,250 --> 00:02:47,000
+antara penurunan pelanggaran di awal dan penurunan massa
+setelah Generasi 57.
+
+26
+00:02:47,300 --> 00:02:53,850
+Pada grafik 12 kendala di sebelahnya, seluruh rasio
+berada di bawah garis batas 1,00
+
+27
+00:02:54,350 --> 00:02:58,400
+dengan rasio maksimum 0,990. Lendutan terbesar
+tercatat 382 mm dari batas 400 mm,
+
+28
+00:02:58,650 --> 00:03:03,400
+dan ruang bebas kapal terjaga di 23,47 meter.
+
+29
+00:03:03,450 --> 00:03:09,250
+Sebagai uji keandalan, pengujian pada 5 random seed berbeda
+menghasilkan tingkat kelayakan 5 dari 5,
+
+30
+00:03:09,550 --> 00:03:13,500
+dengan rata-rata massa 2.581,5 ton.
+
+31
+00:03:14,300 --> 00:03:22,950
+Selanjutnya, untuk menguji adaptasi algoritma pada batas berbeda,
+kami menjalankan 3 skenario studi kasus batas datar.
+
+32
+00:03:23,150 --> 00:03:28,350
+Pertama, Selat Laut sebagai skenario utama
+berakhir di massa 2.329,3 ton.
+
+33
+00:03:29,100 --> 00:03:36,200
+Kedua, skenario tebing ke pelabuhan yang asimetris
+(32 ke 40 m) menghasilkan 2.180,0 ton.
+
+34
+00:03:36,450 --> 00:03:42,200
+Ketiga, skenario ruang udara ketat +84 m
+dengan pasang badai +4,5 m
+
+35
+00:03:42,400 --> 00:03:48,100
+membutuhkan 131 generasi untuk mencapai layak
+dan berakhir di 2.873,5 ton,
+
+36
+00:03:48,150 --> 00:03:54,550
+lebih berat karena tinggi rangka sangat dibatasi.
+
+37
+00:03:54,700 --> 00:04:01,200
+Di kartu bawah ditampilkan pula estimasi kasar biaya
+dan emisi karbon berbasis tonase sebagai pembanding.
+
+38
+00:04:02,700 --> 00:04:10,300
+Untuk membuktikan performa ini berasal dari rancangan algoritma,
+kami membandingkan 5 algoritma dengan anggaran FEA setara,
+
+39
+00:04:10,350 --> 00:04:15,600
+yakni tepat 7.680 evaluasi FEA pada 5 random seed.
+
+40
+00:04:15,800 --> 00:04:23,100
+Hasilnya, Random Search, Differential Evolution, dan PSO
+gagal mencapai satu pun desain layak (0 dari 5 seed),
+
+41
+00:04:23,400 --> 00:04:29,300
+karena sulit menangani 543 variabel campuran
+dan 12 kendala ketat sekaligus.
+
+42
+00:04:29,350 --> 00:04:36,850
+Algoritma (1+λ)-ES berhasil pada 4 dari 5 seed,
+dan pada seed 2027 yang kita inspeksi
+
+43
+00:04:37,150 --> 00:04:43,500
+nyaris layak dengan lendutan 403,2 mm,
+sedikit melewati batas 400 mm.
+
+44
+00:04:43,750 --> 00:04:50,100
+Sementara Structured GA dengan operator crossover dan mutasi
+khusus rangka mencapai 5 dari 5 seed layak,
+
+45
+00:04:50,300 --> 00:04:53,600
+dan di layar ini kita dapat langsung membandingkan
+bentuk jembatan tiap algoritma.
+
+46
+00:04:54,800 --> 00:04:59,250
+Selain memutar hasil prakomputasi,
+UI ini mendukung eksekusi langsung (Live GA).
+
+47
+00:04:59,700 --> 00:05:05,650
+Pengguna dapat mengubah parameter geometri, batas ketinggian,
+maupun memilih salah satu dari 5 algoritma,
+
+48
+00:05:05,900 --> 00:05:12,800
+lalu memantau proses evolusinya secara real-time melalui
+Server-Sent Events dan menghentikannya kapan saja.
+
+49
+00:05:13,350 --> 00:05:20,300
+Sebagai penutup, sistem ini menunjukkan bahwa Structured GA
+dengan pemeringkatan feasibility-first
+
+50
+00:05:20,350 --> 00:05:25,850
+mampu menghasilkan struktur rangka 320 m yang layak
+dan efisien secara konsisten di berbagai skenario kendala.
+
+51
+00:05:26,400 --> 00:05:31,400
+Perlu dicatat bahwa ini adalah prototipe akademik
+menggunakan model rangka 2D linier-elastis,
+
+52
+00:05:31,750 --> 00:05:35,650
+beban statis, dan tekuk Euler sederhana.
+
+53
+00:05:36,050 --> 00:05:39,950
+Belum mencakup variabel luar seperti beban dinamis
+angin atau gempa,
+
+54
+00:05:40,350 --> 00:05:43,250
+dan skenario Selat Laut di sini bersifat konseptual.
+
+55
+00:05:43,550 --> 00:05:46,200
+Terima kasih. Wassalamu'alaikum warahmatullahi wabarakatuh.

@@ -1,0 +1,80 @@
+{
+  "case_key": "pulau_laut_crossing",
+  "scenario": {
+    "key": "pulau_laut_crossing",
+    "title": "Selat Laut Maritime Crossing",
+    "subtitle": "Pulau Laut Corridor Prototype (Flagship)",
+    "location_tag": "Tanah Bumbu \u2013 Pulau Laut, South Kalimantan (Conceptual Prototype)",
+    "is_flagship": true,
+    "entry": 30.0,
+    "exit": 30.0,
+    "high_water": 3.0,
+    "ship_height": 20.0,
+    "ship_margin": 2.0,
+    "channel": [
+      110.0,
+      230.0
+    ],
+    "ceiling_offset": 0.0,
+    "road_crown_min": 5.0,
+    "narrative_en": "Inspired by the planned Tanah Bumbu (Batulicin) to Pulau Laut (Kotabaru) maritime strait crossing in South Kalimantan, this flagship scenario models a 320 m single-span crossing linking equal 30 m coastal approaches over a 120 m wide shipping channel (HHWL +3.0 m, 20 m vessel air draft + 2 m safety buffer = +25.0 m clearance envelope). Because a flat 30 m deck with a >= 6 m lower truss collides with the channel (+24 m < +25 m), the GA must evolve an upward road crown (>= +5.0 m), upper arch profile, and light tubular sizing from a neutral, infeasible boxy start.",
+    "narrative_id": "Terinspirasi oleh koridor rencana Jembatan Selat Laut (Tanah Bumbu \u2013 Pulau Laut, Kalimantan Selatan), studi kasus utama ini memodelkan bentang tunggal 320 m yang menghubungkan ujung jalan simetris +30 m di atas alur pelayaran selebar 120 m (HHWL +3,0 m, tinggi kapal 20 m + buffer 2 m = batas bebas +25,0 m). Karena dek datar 30 m dengan rangka bawah minimal 6 m pasti menabrak kanal (+24 m < +25 m), Algoritma Genetika harus menemukan sendiri lengkung jalan ke atas (>= +5,0 m), profil busur atas, dan efisiensi penampang pipa dari populasi awal kotak netral.",
+    "disclaimer_en": "Academic 2D prototype only: the actual Pulau Laut Strait Bridge project is planned as a multi-span cable-stayed bridge (350 m main span, 30 m KKJTJ navigational clearance). This model uses illustrative loads, 10 tubular steel sections, and 2D pin-jointed linear FEA to demonstrate evolutionary structural optimization rather than certified bridge design.",
+    "disclaimer_id": "Catatan prototipe akademik: proyek aktual Jembatan Pulau Laut direncanakan sebagai jembatan cable-stayed bentang utama 350 m dengan clearance KKJTJ 30 m. Model 2D rangka baja sendi-elastis linier ini bersifat konseptual/ilustratif untuk menunjukkan optimasi evolusioner dan bukan desain konstruksi tersertifikasi."
+  },
+  "seed": 2027,
+  "requests": 16064,
+  "fea_calls": 16060,
+  "seconds": 81.6048415999976,
+  "first_feasible_gen": 57,
+  "start_mass_t": 4907.106795145279,
+  "start_violation": 14.347276080036904,
+  "first_feasible_mass_t": 6812.969788938727,
+  "winner_mass_t": 2329.3114892709573,
+  "active_members": 279,
+  "road_crown_m": 5.968483217321733,
+  "max_grade_pct": 6.102574525733253,
+  "min_clearance_m": 23.469685214654913,
+  "min_ship_margin_m": 1.4696852146549126,
+  "max_disp_mm": 381.95071945223225,
+  "max_ratio": 0.9903303217286887,
+  "economics": {
+    "model": {
+      "steel_usd_per_tonne": 3500.0,
+      "idr_per_usd": 16000.0,
+      "co2_tonnes_per_steel_tonne": 1.85,
+      "car_co2_tonnes_per_year": 4.6
+    },
+    "start": {
+      "mass_tonnes": 4907.106795145279,
+      "cost_usd": 17174873.783008475,
+      "cost_usd_m": 17.174873783008476,
+      "cost_idr_billion": 274.7979805281356,
+      "co2_tonnes": 9078.147571018766,
+      "car_years_equiv": 1973.5103415258188
+    },
+    "first_feasible": {
+      "mass_tonnes": 6812.969788938727,
+      "cost_usd": 23845394.261285543,
+      "cost_usd_m": 23.845394261285545,
+      "cost_idr_billion": 381.5263081805687,
+      "co2_tonnes": 12603.994109536647,
+      "car_years_equiv": 2739.9987194644887
+    },
+    "winner": {
+      "mass_tonnes": 2329.3114892709573,
+      "cost_usd": 8152590.21244835,
+      "cost_usd_m": 8.15259021244835,
+      "cost_idr_billion": 130.4414433991736,
+      "co2_tonnes": 4309.226255151271,
+      "car_years_equiv": 936.7883163372329
+    },
+    "tonnes_saved_vs_ff": 4483.65829966777,
+    "pct_saved_vs_ff": 65.81062941079327,
+    "cost_usd_saved_vs_ff": 15692804.048837192,
+    "cost_usd_m_saved_vs_ff": 15.692804048837193,
+    "cost_idr_billion_saved_vs_ff": 251.0848647813951,
+    "co2_tonnes_avoided_vs_ff": 8294.767854385376,
+    "car_years_avoided_vs_ff": 1803.2104031272559
+  }
+}
